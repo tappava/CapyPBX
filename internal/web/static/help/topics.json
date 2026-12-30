@@ -1,0 +1,136 @@
+{
+ "groups": [
+  "basics",
+  "telephony",
+  "outside",
+  "devices",
+  "system",
+  "reference"
+ ],
+ "topics": [
+  {
+   "id": "start",
+   "group": "basics"
+  },
+  {
+   "id": "firststeps",
+   "group": "basics"
+  },
+  {
+   "id": "interface",
+   "group": "basics"
+  },
+  {
+   "id": "dashboard",
+   "group": "basics"
+  },
+  {
+   "id": "calls",
+   "group": "basics"
+  },
+  {
+   "id": "extensions",
+   "group": "telephony"
+  },
+  {
+   "id": "linekeys",
+   "group": "telephony"
+  },
+  {
+   "id": "groups",
+   "group": "telephony"
+  },
+  {
+   "id": "chains",
+   "group": "telephony"
+  },
+  {
+   "id": "queues",
+   "group": "telephony"
+  },
+  {
+   "id": "conferences",
+   "group": "telephony"
+  },
+  {
+   "id": "ivr",
+   "group": "telephony"
+  },
+  {
+   "id": "voicemail",
+   "group": "telephony"
+  },
+  {
+   "id": "recording",
+   "group": "telephony"
+  },
+  {
+   "id": "audio",
+   "group": "telephony"
+  },
+  {
+   "id": "trunks",
+   "group": "outside"
+  },
+  {
+   "id": "routing",
+   "group": "outside"
+  },
+  {
+   "id": "timectl",
+   "group": "outside"
+  },
+  {
+   "id": "phones",
+   "group": "devices"
+  },
+  {
+   "id": "phonebook",
+   "group": "devices"
+  },
+  {
+   "id": "phone-usage",
+   "group": "devices"
+  },
+  {
+   "id": "security",
+   "group": "system"
+  },
+  {
+   "id": "logs",
+   "group": "system"
+  },
+  {
+   "id": "settings",
+   "group": "system"
+  },
+  {
+   "id": "users",
+   "group": "system"
+  },
+  {
+   "id": "backups",
+   "group": "system"
+  },
+  {
+   "id": "api",
+   "group": "system"
+  },
+  {
+   "id": "agents",
+   "group": "system"
+  },
+  {
+   "id": "installation",
+   "group": "reference"
+  },
+  {
+   "id": "troubleshooting",
+   "group": "reference"
+  },
+  {
+   "id": "glossary",
+   "group": "reference"
+  }
+ ]
+}

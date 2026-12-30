@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapyPBX</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <img src="/img/rufus-switchboard.webp" alt="" class="login-rufus" width="120" height="120">
+    <h1>CapyPBX</h1>
+    <p class="muted" data-i18n="login.subtitle">Melde dich an, um die Anlage zu verwalten.</p>
+    <label><span data-i18n="login.username">Benutzer</span><input name="username" autocomplete="username" required value="admin"></label>
+    <label><span data-i18n="login.password">Passwort</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="login-error" class="error" hidden></p>
+    <button type="submit" class="btn primary" data-i18n="login.submit">Anmelden</button>
+    <label class="lang-inline"><span class="sr" data-i18n="common.language">Sprache</span><select class="lang-select"></select></label>
+  </form>
+</main>
+
+<div id="app" class="shell" hidden>
+  <a href="#view" class="skip" data-i18n="common.skip">Zum Inhalt springen</a>
+  <aside id="sidebar" class="sidebar">
+    <div class="sb-head">
+      <a class="brand" href="#/dashboard">
+        <img class="brand-mark" src="/img/icon-192.png" alt="" width="36" height="36">
+        <span class="sb-label">CapyPBX</span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="Navigation"></nav>
+    <div class="sb-foot">
+      <label class="lang"><span class="sr" data-i18n="common.language">Sprache</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <select class="lang-select"></select></label>
+      <span id="live" class="live off"><span class="dot"></span><span id="live-text" class="sb-label" data-i18n="live.offline">Getrennt</span></span>
+      <button id="sb-toggle" class="sb-item sb-collapse" type="button" aria-controls="sidebar" aria-expanded="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM9 4v16M16 9l-3 3 3 3"/></svg>
+        <span class="sb-label" id="sb-toggle-text" data-i18n="nav.collapse">Einklappen</span></button>
+      <button id="logout" class="sb-item" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg>
+        <span class="sb-label" data-i18n="nav.logout">Abmelden</span></button>
+    </div>
+  </aside>
+  <div id="sb-backdrop" class="sb-backdrop" hidden></div>
+  <div class="mainwrap">
+    <header class="mobile-top">
+      <button id="sb-open" class="sb-toggle" type="button" aria-controls="sidebar" aria-expanded="false" data-i18n-aria="nav.menu" data-i18n-title="nav.menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="#/dashboard"><img class="brand-mark" src="/img/icon-192.png" alt="" width="32" height="32"><span>CapyPBX</span></a>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<dialog id="dialog"></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/app.js"></script>
+<script src="/media.js"></script>
+<script src="/phones.js"></script>
+<script src="/ops.js"></script>
+<script src="/agents.js"></script>
+<script src="/calls.js"></script>
+<script src="/help.js"></script>
+</body>
+</html>

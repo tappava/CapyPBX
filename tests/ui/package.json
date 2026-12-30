@@ -1,0 +1,13 @@
+{
+  "name": "capypbx-ui-tests",
+  "private": true,
+  "description": "Browser tests for the web UI of CapyPBX (run locally, not in CI)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "axe-core": "^4.10.0"
+  }
+}

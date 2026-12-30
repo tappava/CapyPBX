@@ -1,0 +1,48 @@
+/* Interactive API docs, same look as the web UI. */
+:root {
+  --bg: #F5F7FB; --card: #FFFFFF; --text: #1B2130; --muted: #5B6475; --line: #DDE1EA;
+  --accent: #2F5FE0; --accent-bg: #EEF3FF; --code: #F1F3F7;
+  font: 14px/1.5 Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { padding: 7px 10px; border: 1px solid #8A93A5; border-radius: 8px; background: #fff; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--text); text-decoration: none; }
+.brand span { font-weight: 400; color: var(--muted); }
+.key { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.key input { width: 240px; }
+.layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); }
+nav { position: sticky; top: 57px; height: calc(100vh - 57px); overflow: auto; padding: 16px; background: var(--card); border-right: 1px solid var(--line); }
+nav input { width: 100%; margin-bottom: 8px; }
+nav h2 { margin: 16px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+nav a { display: flex; align-items: baseline; gap: 8px; padding: 4px 6px; border-radius: 6px; color: var(--text); text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: var(--accent-bg); }
+main { padding: 24px 28px 60px; max-width: 1000px; outline: none; }
+main h1 { margin: 0 0 8px; font-size: 24px; }
+main h2 { margin: 28px 0 8px; font-size: 16px; }
+.method { flex: 0 0 auto; min-width: 52px; padding: 1px 5px; border-radius: 5px; font: 700 11px/1.6 ui-monospace, Consolas, monospace; text-align: center; color: #fff; background: #4A5468; }
+.GET { background: #1F6F4A; } .POST { background: #2F5FE0; } .PUT, .PATCH { background: #8A5300; } .DELETE { background: #B3262B; }
+.path { display: flex; align-items: center; gap: 10px; font: 14px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+code, pre, textarea { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; }
+code { background: var(--code); padding: 1px 5px; border-radius: 5px; }
+pre { margin: 8px 0; padding: 12px; background: var(--code); border: 1px solid var(--line); border-radius: 10px; overflow: auto; max-height: 460px; white-space: pre-wrap; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+th, td { padding: 7px 10px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+th { font-weight: 600; color: var(--muted); }
+textarea { display: block; width: 100%; min-height: 180px; }
+.muted { color: var(--muted); }
+.req { color: #B3262B; }
+.go { margin: 14px 0; padding: 9px 18px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer; }
+details { margin: 6px 0; } summary { cursor: pointer; }
+details table { margin: 6px 0; }
+@media (max-width: 800px) {
+  .layout { display: block; }
+  header { position: static; }
+  nav { position: static; height: auto; max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); }
+  main { padding: 20px 16px 40px; }
+  .key { margin-left: 0; }
+}

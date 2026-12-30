@@ -1,0 +1,10 @@
+/bin/
+/data/
+*.exe
+*.test
+*.out
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+/landingpage/
