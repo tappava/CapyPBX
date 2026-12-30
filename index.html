@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapyPBX</title>
+<meta name="description" content="Product page for CapyPBX, a free SIP phone system in a single Go program, in German, English, Spanish and French, with real screenshots, a feature tour, AI agents through MCP, the API, setup steps and an FAQ.">
+<link rel="icon" href="rufus/icon.png">
+<style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1716);--soft:light-dark(#f2f8f6,#10201e);--mint:light-dark(#e3f3ee,#15302c);--ink:light-dark(#11211f,#e6f1ee);--mute:light-dark(#4f625f,#9fb5b0);--line:light-dark(#dbe7e3,#24403b);--teal:#0e4f49;--teal2:light-dark(#17766c,#5fc4b6);--band:light-dark(#0e4f49,#0a2f2b);--honey:#f4b740;--honey2:#e9a21c;--caramel:light-dark(#b86b2c,#e2a165)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,3.8vw,46px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:var(--teal2)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(56px,8vw,104px)}
+.lead{color:var(--mute);font-size:18px;margin-top:14px;max-width:62ch}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--caramel);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:800 16px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn.h{background:var(--honey);color:#2a1a05;box-shadow:0 6px 0 var(--honey2)}
+.btn.h:hover{transform:translateY(1px);box-shadow:0 5px 0 var(--honey2)}
+.btn.o{color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.55)}
+.btn.o:hover{background:rgb(255 255 255/.1)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;box-shadow:0 4px 0 var(--honey2)}
+.btn:focus-visible,.tabs button:focus-visible,.langs button:focus-visible,.frame:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+/* top */
+.top{position:sticky;top:0;z-index:30;background:var(--band);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 20px Fredoka,sans-serif}
+.logo img{width:44px;height:44px;border-radius:50%}
+.top nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.top nav a{color:#fff;opacity:.85;text-decoration:none;padding:8px 11px;border-radius:999px;font-weight:700;font-size:15px}
+.top nav a:hover{opacity:1;background:rgb(255 255 255/.1)}
+.langs{display:flex;background:rgb(255 255 255/.12);border-radius:999px;padding:3px}
+.langs button{all:unset;cursor:pointer;font:800 13px Nunito,sans-serif;padding:8px 11px;border-radius:999px;color:#fff}
+.langs button[aria-pressed=true]{background:#fff;color:var(--teal)}
+/* hero */
+.hero{background:var(--band);color:#fff;padding-top:clamp(44px,6vw,84px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 10%,rgb(95 196 182/.28),transparent 70%),radial-gradient(40% 40% at 5% 90%,rgb(244 183 64/.12),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(110px,16vw,230px);background:var(--bg)}
+.htop{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero h1{font-size:clamp(40px,5.8vw,70px)}
+.hero .sub{font-size:19px;line-height:1.55;opacity:.92;margin-top:20px;max-width:58ch}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;background:rgb(255 255 255/.1);border-radius:999px;padding:6px 12px}
+.pills svg{flex:none}
+.proof{display:grid;gap:12px}
+.note{background:#fff;color:#11211f;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;box-shadow:0 14px 30px -14px rgb(0 0 0/.45);font-size:15px}
+.note .ic{grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.note b{font-weight:800}
+.note small{color:#4f625f;font-size:13.5px}
+.note:nth-child(2){margin-left:28px}
+.stage{position:relative;z-index:1;margin-top:clamp(36px,5vw,60px)}
+.win{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 34px 70px -24px rgb(4 30 27/.55),0 0 0 1px rgb(4 30 27/.1)}
+.bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:#edf2f1;border-bottom:1px solid #dde6e4}
+.bar i{width:11px;height:11px;border-radius:50%;background:#cfd9d6}
+.bar span{margin-left:12px;flex:1;max-width:320px;height:22px;border-radius:999px;background:#fff;font:12px/22px Nunito,sans-serif;color:#6b7c79;padding:0 12px;overflow:hidden;white-space:nowrap}
+.win img{width:100%;height:auto;aspect-ratio:16/10}
+.rufus-hero{position:absolute;right:-1.5%;bottom:-5%;width:clamp(130px,16vw,220px);filter:drop-shadow(0 18px 22px rgb(0 0 0/.28));animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.rufus-hero{animation:none}html{scroll-behavior:auto}}
+/* benefits */
+.bens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.ben{border-radius:22px;background:var(--soft);padding:26px;border:1px solid var(--line)}
+.ben b{display:block;font:600 clamp(34px,3.6vw,46px)/1 Fredoka,sans-serif;color:var(--teal2);margin-bottom:10px}
+.ben h3{font-size:20px}
+.ben p{color:var(--mute);margin-top:8px;font-size:16px}
+/* tour */
+.tour{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.tabs{display:grid;gap:6px}
+.tabs button{all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;font-weight:800;font-size:16px;color:var(--ink)}
+.tabs button .ti{width:34px;height:34px;border-radius:10px;background:var(--mint);display:grid;place-items:center}
+.tabs button:hover{background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--teal);color:#fff}
+.tabs button[aria-selected=true] .ti{background:rgb(255 255 255/.16)}
+.tabs button[aria-selected=true] svg{stroke:#fff}
+.panel h3{font-size:clamp(24px,2.5vw,30px)}
+.panel p{color:var(--mute);margin-top:10px}
+.panel ul{list-style:none;padding:0;margin:16px 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.panel li{background:var(--mint);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700}
+.frame{display:block;width:100%;padding:0;border:0;background:#fff;border-radius:16px;overflow:hidden;cursor:zoom-in;box-shadow:0 0 0 1px var(--line),0 24px 50px -28px rgb(4 30 27/.45)}
+.frame img{width:100%;height:auto;aspect-ratio:16/10}
+.tabsel{display:none}
+/* stories */
+.stories{display:grid;gap:clamp(40px,6vw,80px);margin-top:48px}
+.story{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 56px;align-items:center}
+.story:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.story:nth-child(even) .art{order:2}
+.art{background:var(--mint);border-radius:32px;aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;left:12%;right:12%;bottom:9%;height:7%;border-radius:50%;background:rgb(14 79 73/.12)}
+.art img{width:82%;height:auto;aspect-ratio:1;object-fit:contain;position:relative;z-index:1}
+.story h3{font-size:clamp(26px,2.8vw,36px)}
+.story p{color:var(--mute);margin-top:12px}
+.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:24px 1fr;gap:10px}
+.checks svg{margin-top:3px}
+/* all features */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.cat{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg)}
+.cat h3{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:12px}
+.cat h3 span{width:36px;height:36px;border-radius:11px;background:var(--mint);display:grid;place-items:center}
+.cat ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--mute);font-size:15.5px}
+.cat li::marker{color:var(--teal2)}
+.soon{margin-top:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px}
+.soon b{color:var(--ink)}
+.chip{display:inline-block;background:#fff4dc;color:#6b4300;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+/* codes + api */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40px;align-items:start}
+.codes{border-radius:22px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.codes h3{padding:20px 22px 6px}
+.codes p{padding:0 22px 12px;color:var(--mute);font-size:15px}
+.codes table{width:100%;border-collapse:collapse;font-size:15.5px}
+.codes td{padding:11px 22px;border-top:1px solid var(--line);vertical-align:top}
+.codes td:first-child{white-space:nowrap;font:700 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--teal2);width:1%}
+.code{background:#0c2321;color:#dff3ee;border-radius:22px;overflow:hidden}
+.code .h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 12px 20px;border-bottom:1px solid #1f3d39;font-size:14px;color:#9cc7bf;font-weight:700}
+.code button{font:800 13px Nunito,sans-serif;background:var(--honey);color:#2a1a05;border:0;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:36px}
+.code pre{margin:0;padding:18px 20px;font:13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.k{color:#7fd8c9}.s{color:#ffd58a}.c{color:#7f9a95}
+.apil{margin:16px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--mute)}
+/* agents */
+.ai{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px 48px;margin-top:40px;align-items:center}
+.asks{display:grid;gap:14px;justify-items:start}
+.asks p{background:var(--mint);border-radius:22px 22px 22px 6px;padding:14px 20px;font-weight:700}
+.asks p:nth-child(even){margin-left:clamp(0px,2.5vw,32px)}
+.lvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.lvs div{border:1px solid var(--line);border-radius:22px;padding:22px 24px;background:var(--soft)}
+.lvs h3{font-size:20px}
+.lvs p{color:var(--mute);font-size:16px;margin-top:6px}
+.aick{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:28px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.step{background:var(--soft);border-radius:22px;padding:24px;border:1px solid var(--line)}
+.step i{font:600 15px Fredoka,sans-serif;font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;margin-bottom:12px}
+.step p{color:var(--mute);font-size:15.5px;margin-top:6px}
+.step code,.faq code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--mint);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+/* gallery */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin-top:28px}
+.gal figure{flex:0 0 min(78%,520px);margin:0;scroll-snap-align:start}
+.gal figcaption{margin-top:10px;font-size:15px;color:var(--mute)}
+.gal figcaption b{color:var(--ink)}
+.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.gbtns{display:flex;gap:8px}
+.gbtns button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+/* faq */
+.faq{margin-top:36px;display:grid;gap:10px;max-width:880px}
+.faq details{border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.faq summary{cursor:pointer;padding:18px 22px;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font:600 22px/1 Fredoka,sans-serif;color:var(--teal2)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 22px 20px;color:var(--mute)}
+/* final */
+.final{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px 48px;align-items:center}
+.final p{opacity:.9;margin-top:14px;max-width:56ch}
+.final img{width:100%;max-width:300px;justify-self:center;filter:drop-shadow(0 18px 24px rgb(0 0 0/.3))}
+footer{padding:30px 0 44px;color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+footer a{color:inherit}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(1280px,96vw);width:100%}
+dialog::backdrop{background:rgb(4 20 18/.85)}
+dialog img{border-radius:12px;width:100%}
+dialog p{color:#fff;margin-top:10px}
+dialog button{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#11211f;font-size:24px;cursor:pointer}
+@media (max-width:1100px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.top nav{display:none}.tour{grid-template-columns:minmax(0,1fr)}.tabs{display:none}.tabsel{display:block;width:100%;font:700 16px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;margin-bottom:16px}}
+@media (max-width:900px){.ai{grid-template-columns:minmax(0,1fr)}.htop,.two,.fgrid{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.note:nth-child(2){margin-left:0}.bens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.lvs,.aick{grid-template-columns:minmax(0,1fr)}.story,.story:nth-child(even){grid-template-columns:minmax(0,1fr)}.story:nth-child(even) .art{order:0}.art{max-width:320px;width:100%;justify-self:center}.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.cats{grid-template-columns:minmax(0,1fr)}.bens,.proof{grid-template-columns:minmax(0,1fr)}.rufus-hero,.proof{display:none}.btn{width:100%}.top .dl{display:none}.codes td{padding:10px 14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#start"><img src="rufus/icon.png" alt="" width="44" height="44">CapyPBX</a>
+    <nav aria-label="Seite">
+      <a href="#tour" data-i="nav.tour"></a>
+      <a href="#features" data-i="nav.feat"></a>
+      <a href="#agents" data-i="nav.ai"></a>
+      <a href="#api" data-i="nav.api"></a>
+      <a href="#faq" data-i="nav.faq"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Sprache">
+      <button type="button" data-l="de" aria-pressed="true">DE</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+      <button type="button" data-l="es" aria-pressed="false">ES</button>
+      <button type="button" data-l="fr" aria-pressed="false">FR</button>
+    </div>
+    <a class="btn h sm dl rel" href="#" data-i="cta.short"></a>
+  </div>
+</header>
+
+<main id="start">
+<section class="hero">
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <h1 data-i="hero.t"></h1>
+        <p class="sub" data-i="hero.s"></p>
+        <div class="ctas">
+          <a class="btn h rel" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span data-i="cta.dl"></span></a>
+          <a class="btn o" href="#tour" data-i="cta.tour"></a>
+        </div>
+        <div class="pills" data-list="pills"></div>
+      </div>
+      <div class="proof" aria-hidden="true">
+        <div class="note"><span class="ic" style="background:#fff4dc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c77d00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4c0 9 6 15 15 15v-4l-4-2-2 2c-2.4-1.1-4.4-3.1-5.5-5.5l2-2-2-3.5Z"/></svg></span><b data-i="n1.t"></b><small data-i="n1.s"></small></div>
+        <div class="note"><span class="ic" style="background:#e3f3ee"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17766c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 10h6M12 17h.01"/></svg></span><b data-i="n2.t"></b><small data-i="n2.s"></small></div>
+        <div class="note"><span class="ic" style="background:#e8efff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2f5fe0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><b data-i="n3.t"></b><small data-i="n3.s"></small></div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>http://capypbx:8080/#/dashboard</span></div>
+        <img id="heroimg" src="shots/de-dashboard.webp" width="1280" height="800" alt="">
+      </div>
+      <img class="rufus-hero" src="rufus/rufus-telefonzentrale.webp" width="520" height="520" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="wrap">
+    <span class="kicker" data-i="why.k"></span>
+    <h2 data-i="why.t"></h2>
+    <p class="lead" data-i="why.s"></p>
+    <div class="bens" data-list="bens"></div>
+  </div>
+</section>
+
+<section class="band" id="tour" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="kicker" data-i="tour.k"></span>
+    <h2 data-i="tour.t"></h2>
+    <p class="lead" data-i="tour.s"></p>
+    <div class="tour">
+      <div>
+        <select class="tabsel" id="tabsel" aria-label="Ansicht"></select>
+        <div class="tabs" role="tablist" aria-orientation="vertical" id="tabs"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="stories">
+  <div class="wrap">
+    <span class="kicker" data-i="st.k"></span>
+    <h2 data-i="st.t"></h2>
+    <div class="stories" data-list="stories"></div>
+  </div>
+</section>
+
+<section class="band" id="features" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="kicker" data-i="all.k"></span>
+    <h2 data-i="all.t"></h2>
+    <p class="lead" data-i="all.s"></p>
+    <div class="cats" data-list="cats"></div>
+    <p class="soon"><span class="chip" data-i="soon.k"></span><b data-i="soon.t"></b><span data-i="soon.s"></span></p>
+  </div>
+</section>
+
+<section class="band" id="agents">
+  <div class="wrap">
+    <span class="kicker" data-i="ai.k"></span>
+    <h2 data-i="ai.t"></h2>
+    <p class="lead" data-i="ai.s"></p>
+    <div class="ai">
+      <div class="asks" data-list="aiask"></div>
+      <div id="aishot"></div>
+    </div>
+    <div class="lvs" data-list="ailv"></div>
+    <ul class="checks aick" data-list="aick"></ul>
+  </div>
+</section>
+
+<section class="band" id="api" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="kicker" data-i="api.k"></span>
+    <h2 data-i="api.t"></h2>
+    <p class="lead" data-i="api.s"></p>
+    <div class="two">
+      <div class="code">
+        <div class="h"><span>REST · OpenAPI · WebSocket</span><button type="button" id="copy" data-i="copy"></button></div>
+<pre id="snip"><span class="c"># </span><span class="c" data-i="api.c1"></span>
+<span class="k">curl</span> -H <span class="s">"Authorization: Bearer tfa_xxxx_yyyy"</span> \
+  http://capypbx:8080/api/v1/extensions
+
+<span class="c"># </span><span class="c" data-i="api.c2"></span>
+<span class="k">curl</span> -H <span class="s">"Authorization: Bearer tfa_xxxx_yyyy"</span> \
+  http://capypbx:8080/api/v1/queues/1/live
+
+<span class="c"># </span><span class="c" data-i="api.c3"></span>
+ws://capypbx:8080/api/v1/events?api_key=tfa_…&amp;types=call.*
+
+<span class="c"># </span><span class="c" data-i="api.c4"></span>
+http://capypbx:8080/api/docs</pre>
+      </div>
+      <div>
+        <ul class="apil" data-list="apil" style="margin-top:0"></ul>
+        <div class="codes" style="margin-top:24px">
+          <h3 data-i="codes.t"></h3>
+          <p data-i="codes.s"></p>
+          <table><tbody data-list="codes"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="start-now">
+  <div class="wrap">
+    <div class="ghead">
+      <div>
+        <span class="kicker" data-i="more.k"></span>
+        <h2 data-i="more.t"></h2>
+      </div>
+      <div class="gbtns">
+        <button type="button" id="gprev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" id="gnext"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" data-list="gal"></div>
+    <h2 style="margin-top:clamp(48px,6vw,80px)" data-i="steps.t"></h2>
+    <div class="steps" data-list="steps"></div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="background:var(--soft)">
+  <div class="wrap">
+    <span class="kicker" data-i="faq.k"></span>
+    <h2 data-i="faq.t"></h2>
+    <div class="faq" data-list="faq"></div>
+  </div>
+</section>
+
+<section class="band final" id="download">
+  <div class="wrap fgrid">
+    <div>
+      <h2 data-i="fin.t"></h2>
+      <p data-i="fin.s"></p>
+      <div class="ctas">
+        <a class="btn h rel" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span data-i="cta.dl"></span></a>
+        <a class="btn o repo" href="#" data-i="cta.src"></a>
+      </div>
+      <div class="pills" data-list="pills2"></div>
+    </div>
+    <img src="rufus/rufus-anrufweiterleitung.webp" width="520" height="520" alt="" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>CapyPBX</b> 1.0 · <span data-i="foot.a"></span> · <a class="repo" href="#">GitHub</a> · <a class="docs" href="#" data-i="foot.docs"></a></span>
+    <span data-i="foot.b"></span>
+  </div>
+</footer>
+
+<dialog id="lb"><button type="button" id="lbx">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const REPO = "https://github.com/tappava/CapyPBX";
+const RELEASES = REPO + "/releases";
+const DOCS = REPO + "/tree/main/docs";
+const LANGS = ["de","en","es","fr"];
+const TOUR = ["dashboard","extdetail","chain","queues","ivrsim","phoneconfig","keyeditor","phonebook","voicemail","security","backups"];
+const GAL = ["calls","extensions","groups","trunks","extkeys","audio","phones","logs","settings"];
+const STORY_IMG = ["anrufweiterleitung","warteschleife","voicemail","technik-support"];
+const P = {
+  phone:'<path d="M5 4c0 9 6 15 15 15v-4l-4-2-2 2c-2.4-1.1-4.4-3.1-5.5-5.5l2-2-2-3.5Z"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  chain:'<path d="M9 17H7a5 5 0 0 1 0-10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/>',
+  queue:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  ivr:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h.01M12 7h.01M15 7h.01M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01"/>',
+  keys:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M6.5 9.5h2M11 9.5h2M15.5 9.5h2M6.5 14.5h2M11 14.5h2M15.5 14.5h2"/>',
+  dev:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  book:'<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3Z"/><path d="M4 17a3 3 0 0 1 3-3h12"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.4 8.5 8 9 4.6-.5 8-4 8-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+  backup:'<path d="M4.5 9A8 8 0 1 1 4 12.5M4 4v5h5M12 8v4.5l3 1.5"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>',
+  check:'<path d="m5 12 5 5 9-10"/>',
+  conf:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/>'
+};
+const TOUR_ICON = ["grid","user","chain","queue","ivr","dev","keys","book","mail","shield","backup"];
+const CAT_ICON = ["phone","conf","chain","music","dev","shield","backup","code","globe"];
+const svg = (k, c = "var(--teal2)", s = 20) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + P[k] + '</svg>';
+
+const T = {
+de:{
+ "nav.tour":"Rundgang","nav.feat":"Funktionen","nav.api":"API","nav.ai":"KI-Agenten","nav.faq":"Fragen","cta.short":"Download","cta.dl":"Kostenlos herunterladen","cta.tour":"Rundgang ansehen","cta.src":"Quellcode auf GitHub",
+ "hero.t":"Die Telefonanlage, die einfach läuft.",
+ "hero.s":"Eine einzige Datei starten, Browser öffnet sich, fertig. Nebenstellen, Anrufketten, Warteschlangen, Sprachmenüs, Anrufbeantworter mit E-Mail, Konferenzräume und Gesprächsaufzeichnung. Yealink-Telefone richten sich beim Einstecken selbst ein. Ohne Installation, ohne Abo, ohne Cloud.",
+ pills:["Kostenlos und quelloffen (MIT)","Windows, Linux, macOS (selbst bauen)","Oberfläche in 10 Sprachen"],
+ pills2:["Version 1.0","ZIP entpacken und starten","Keine Lizenzkosten pro Nebenstelle"],
+ "n1.t":"Becker & Söhne ruft an","n1.s":"Name aus dem Telefonbuch · Support, Platz 1",
+ "n2.t":"Neues Telefon gefunden","n2.s":"T46U holt sich Konto und Tasten selbst",
+ "n3.t":"Nachricht per E-Mail","n3.s":"Mailbox Support · 0:42 · mit Audiodatei",
+ "why.k":"Warum CapyPBX","why.t":"Telefonie, die sich um sich selbst kümmert",
+ "why.s":"Gebaut für Büros, Praxen, Kanzleien und Werkstätten, die ihre Telefonie selbst in der Hand haben wollen, ohne dafür Spezialist zu werden.",
+ bens:[["1","Datei, keine Installation","Die ganze Anlage steckt in einer Programmdatei mit eingebauter Datenbank. Entpacken, doppelklicken, loslegen."],["2 Min.","bis das Telefon klingelt","Yealink-Telefone finden die Anlage im Netz von selbst und holen sich Konto, Tasten, Telefonbuch und Uhrzeit."],["0 €","Lizenzkosten","Quelloffen unter MIT-Lizenz. Keine Gebühr pro Nebenstelle, kein Abo, keine versteckten Module."],["100 %","bei Ihnen","Alles läuft auf Ihrem Rechner. Selbst die Sprachausgabe nutzt das Betriebssystem, nichts geht ins Internet."],["10","Sprachen in der Oberfläche","Deutsch, Englisch, Spanisch, Französisch, Italienisch, Niederländisch, Polnisch, Portugiesisch, Türkisch und Tschechisch."],["Jede","Funktion per API","Die Weboberfläche nutzt dieselbe REST-API wie Ihre eigenen Programme. Mit OpenAPI-Doku und Live-Ereignissen."]],
+ "tour.k":"Rundgang","tour.t":"So sieht Ihr Telefon-Alltag aus",
+ "tour.s":"Echte Bildschirmfotos der Anlage mit Beispieldaten. Klicken Sie ein Bild an, um es groß zu sehen.",
+ tour:[["Übersicht","Alles Wichtige auf einen Blick","Laufende Gespräche, Anrufe pro Stunde, verpasste Anrufe, neue Nachrichten und der Zustand Ihrer Leitungen. Alles aktualisiert sich live, ohne neu zu laden.",["Live-Gespräche","Anrufe heute","Trunk-Status","Update-Hinweis"]],["Nebenstellen","Sehen, wer gerade telefoniert","Jede Nebenstelle mit Status, Gesprächspartner und Gerät. Ein Klick zeigt Details, letzte Anrufe und Aktionen wie Nicht stören oder Auflegen.",["Frei, im Gespräch, klingelt","Rufumleitung","Codecs G.722, Opus","Wählrechte"]],["Anrufketten","Wer klingelt wann? Sie sagen es einmal","Stufen per Ziehen ordnen: erst der Empfang, dann die Verwaltung, dann der Vertrieb, zum Schluss die Mailbox. Die Anlage erklärt in ganzen Sätzen, was passiert.",["Vorschau in Klartext","Vorherige Stufen klingeln weiter","Externe Nummern","Keine doppelten Anrufe"]],["Warteschlangen","Kein Besetztzeichen mehr im Support","Anrufer hören Musik und ihren Platz in der Schlange. Agenten melden sich per Taste an und ab, Servicelevel und Wartezeiten sehen Sie live.",["Positionsansage","Agenten-Pause *47","Überlauf nach Zeit","Servicelevel"]],["Sprachmenüs","„Für den Support drücken Sie die 2“","Menüs mit Untermenüs, Sprachwahl und Direktwahl. Der Testanruf-Simulator spielt das Menü ohne Telefon durch, damit alles stimmt, bevor der erste Kunde anruft.",["Testanruf-Simulator","Untermenüs","Sprachwahl","Direktwahl"]],["Telefone","Einstecken, zuweisen, fertig","Neue Yealink-Telefone erscheinen von selbst in der Liste. Eigene Einstellungen pflegen Sie mit Vorlagen und sehen live die Datei, die das Telefon lädt.",["Plug and Play","Vorlagen pro Modell","Firmware-Updates","Neustart per Klick"]],["Tasten","Tasten belegen wie auf einem Bild","Das Telefon erscheint als Bild mit seinen echten Tasten. Klicken, Funktion wählen, fertig: Leuchttaste für Kollegen, Kurzwahl, Mailbox, Nicht stören. Eine Vorlage gilt für ganze Teams und folgt der Person auf jedes Telefon, eigene Tasten gehen vor.",["Klicken und Ziehen","Vorlagen pro Team","Folgt der Person","Live-Vorschau der Datei"]],["Telefonbuch","Name statt Nummer","Ein Telefonbuch für alle Telefone. Eingehende Anrufe zeigen den Namen, Kurzwahl *0 erreicht jeden Kontakt, VIPs landen direkt beim richtigen Menschen.",["Import aus CSV und vCard","Kurzwahl","VIP-Weiterleitung","Anzeige am Telefon"]],["Anrufbeantworter","Keine Nachricht geht verloren","Jede Nebenstelle und jede Hotline kann eine Mailbox haben. Neue Nachrichten lassen die Lampe am Telefon leuchten und kommen als Audiodatei per E-Mail.",["E-Mail mit Anhang","Nachrichtenlampe","Abhören mit *97","PIN-Schutz"]],["Sicherheit","Angreifer bleiben draußen","Der eingebaute Fail2ban sperrt Adressen nach Fehlversuchen bei Telefon-Anmeldung, Weboberfläche und API, mit steigender Sperrdauer und Ausnahmeliste.",["Automatische Sperren","Ausnahmeliste fürs Büro-LAN","TLS für SIP","Benutzerrollen"]],["Sicherungen","Nachts gesichert, im Notfall zurück","Tägliche Sicherung mit Aufbewahrung nach Tagen, Wochen und Monaten. Verschlüsselt auf Netzlaufwerk, SFTP oder S3. Vor dem Wiederherstellen sehen Sie, was drin ist.",["Zeitplan","AES-256","NAS, SFTP, S3","Vorschau vor Restore"]]],
+ "st.k":"Für Ihre Kunden","st.t":"Was Anrufer merken, ohne es zu wissen",
+ stories:[["Jeder Anruf findet jemanden","Anrufketten, Gruppen und Rufumleitungen sorgen dafür, dass es nicht ins Leere klingelt. Ist der Empfang besetzt, klingelt die Verwaltung. Geht keiner ran, übernimmt die Mailbox. Außerhalb der Bürozeiten und an Feiertagen greift automatisch ein anderer Weg.",["Rufgruppen: alle gleichzeitig, der Reihe nach, längste Ruhezeit oder reihum","Heranholen mit *8 aus der eigenen Gruppe, **101 gezielt","Durchstellen mit und ohne Rückfrage"]],["Warten fühlt sich kürzer an","Statt Besetztzeichen hören Anrufer eine freundliche Begrüßung, ihren Platz in der Schlange und Musik aus Ihrer eigenen Playlist. Wird es zu lang, geht der Anruf weiter an eine Gruppe oder auf die Mailbox.",["Eigene Ansagen hochladen, am Telefon aufnehmen oder aus Text erzeugen","Wartemusik mit Zufallswiedergabe und Zwischenansagen","Ansagen in mehreren Sprachen"]],["Nachrichten kommen dahin, wo Sie sind","Wer nicht erreichbar ist, verpasst trotzdem nichts. Die Nachricht landet als Audiodatei im E-Mail-Postfach, am Telefon leuchtet die Lampe, abgehört wird am Telefon oder im Browser.",["Eigene Begrüßung pro Mailbox","Mailboxen mit eigener Nummer, etwa für den Support","Nach dem Versand auf Wunsch automatisch löschen"]],["Neue Telefone ohne Handbuch","Telefon auspacken, einstecken, Nebenstelle zuweisen. Konto, Funktionstasten, Besetztlampen der Kollegen, Telefonbuch und Uhrzeit kommen von allein. Wer mag, legt eigene Einstellungen in Vorlagen fest.",["Besetztlampen (BLF) mit Heranholen und Durchstellen","Funktionstasten automatisch aus den Gruppen vorschlagen","Tasten per Klick belegen, Vorlage folgt der Person"]]],
+ "all.k":"Funktionsumfang","all.t":"Alles drin, was ein Büro braucht",
+ "all.s":"Kein Zusatzmodul, keine Bezahlstufe. Das hier ist der Lieferumfang.",
+ cats:[["Telefonie",["Nebenstellen mit Live-Status","Telefonie über UDP, TCP und TLS","HD-Sprache mit G.722 und Opus","Durchstellen, Heranholen, Halten mit Musik","Rufumleitung bei besetzt, keine Antwort, offline","Wählrechte bis hin zu Sondernummern, Notruf immer"]],["Komfortfunktionen",["Konferenzräume mit PIN, Leitung und Stummschalten","Gesprächsaufzeichnung automatisch oder per *1","Gespräche parken und an jedem Telefon übernehmen","Sperrliste für lästige und anonyme Anrufer","Umleitung, Nicht stören, Rufnummer unterdrücken per Code","Alle Kennziffern frei einstellbar"]],["Erreichbarkeit",["Rufgruppen mit vier Strategien","Anrufketten mit Stufen und Klartext-Vorschau","Warteschlangen mit Agenten und Servicelevel","Sprachmenüs mit Untermenüs und Simulator","Zeitpläne mit Feiertagen","Durchwahlen und Rufnummern auf jedes Ziel"]],["Ansagen & Mailbox",["Eingebaute Systemansagen in Deutsch und Englisch","Eigene Ansagen hochladen, aufnehmen oder aus Text","Wartemusik-Playlists","Anrufbeantworter mit E-Mail und Audiodatei","Nachrichtenlampe am Telefon"]],["Telefone & Telefonbuch",["Yealink Auto-Provisioning und Plug and Play","DHCP-Option 66","Grafischer Tasten-Editor mit Vorlagen pro Team","Funktionstasten und Besetztlampen","Gemeinsames Telefonbuch mit CSV- und vCard-Import","Anrufernamen, Kurzwahl, VIP-Routing"]],["Sicherheit",["Fail2ban für SIP, Web und API","Steigende Sperrdauer und Ausnahmeliste","Verschlüsselte Passwörter in der Datenbank","Benutzer mit Rollen Admin, Operator, Betrachter","Eigenes oder selbst erzeugtes TLS-Zertifikat"]],["Betrieb",["Eine portable Programmdatei","Eingebaute SQLite-Datenbank","Sicherungen nach Zeitplan, verschlüsselt, auf NAS, SFTP oder S3","Live-Protokoll mit Filter und Export","Update-Hinweis direkt in der Übersicht"]],["Integration",["REST-API unter /api/v1","OpenAPI-Doku zum Ausprobieren unter /api/docs","WebSocket-Ereignisse für Anrufe und Status","API-Schlüssel mit Rechten","Mehrere SIP-Trunks mit Ersatzleitung","MCP-Server für KI-Agenten, mit Freigabe"]],["Bedienung",["Oberfläche in 10 Sprachen, pro Benutzer wählbar","Auf Barrierefreiheit geprüft: Tastatur und Kontrast","Live-Aktualisierung ohne Neuladen","Klartext-Erklärungen statt Fachchinesisch","Rufus hilft bei leeren Listen"]]],
+ "soon.k":"Demnächst","soon.t":"Natürliche Sprachausgabe.","soon.s":"Ansagen aus Text klingen bald wie von einem Menschen gesprochen.",
+ "api.k":"Für Entwickler","api.t":"Alles, was die Oberfläche kann, kann auch Ihr Programm",
+ "api.s":"Die Weboberfläche hat keinen Sonderzugang. Sie nutzt dieselbe API wie Ihr CRM, Ihre Wandanzeige oder Ihr Skript.",
+ "api.c1":"Alle Nebenstellen mit Status","api.c2":"Wer wartet gerade im Support?","api.c3":"Live-Ereignisse für Anrufe","api.c4":"Interaktive Doku im Browser",
+ apil:["API-Schlüssel mit Rechten: lesen, Anrufe steuern, alles","OpenAPI-Datei, aus der Sie Clients in C#, TypeScript oder Go erzeugen","Live-Ereignisse über WebSocket, filterbar nach Typ","Änderungen landen im Audit-Protokoll"],
+ "ai.k":"KI-Agenten","ai.t":"Fragen Sie Ihre Telefonanlage einfach",
+ "ai.s":"Claude, Codex, VS Code und andere KI-Programme verbinden sich über den eingebauten MCP-Server direkt mit CapyPBX. Sie schreiben in eigenen Worten, der Agent schlägt nach oder erledigt es.",
+ aiask:["Wer hat heute angerufen und niemanden erreicht?", "Welche Telefone sind gerade nicht angemeldet?", "Leite die 101 auf die 102 um, wenn niemand abhebt.", "Lege die Nebenstelle 107 für Greta Lang an."],
+ ailv:[["Lesen", "Anrufe, Nebenstellen, Telefone und Warteschlangen abfragen."], ["Harmlose Änderungen", "Nicht stören, interne Umleitung oder eine Nummer sperren."], ["Mit Freigabe", "Größeres schlägt der Agent nur vor. Es passiert erst, wenn Sie zustimmen."]],
+ aick:["Ausgeschaltet, bis Sie es einschalten", "Nur im lokalen Netzwerk erreichbar, nie aus dem Internet", "Passwörter, PINs und Aufnahmen bleiben für Agenten gesperrt", "Jede Änderung steht im Protokoll, die meisten lassen sich zurücknehmen"],
+ aicap:"Einstellungen · KI-Agenten",
+ "codes.t":"Kennziffern am Telefon","codes.s":"Was Ihr Team am Telefon tippen kann.",
+ codes:[["*8","Anruf in der eigenen Gruppe heranholen"],["**101","Anruf bei Nebenstelle 101 heranholen"],["*97","Mailbox abhören"],["*98","Ansage am Telefon aufnehmen"],["*45 / *46","In Warteschlangen an- oder abmelden"],["*47","Pause in der Warteschlange"],["*012","Kontakt mit Kurzwahl 12 anrufen"],["*21 / *61 / *67","Umleiten: immer, keine Antwort, besetzt"],["*76","Nicht stören ein/aus"],["*31 / *32","Rufnummer einmal oder dauerhaft unterdrücken"],["*30","Letzten Anrufer sperren"],["70","Gespräch parken, abholen mit 71 bis 79"],["*1","Im Gespräch: Aufzeichnung starten oder pausieren"]],
+ "copy":"Kopieren","copied":"Kopiert",
+ "more.k":"Noch mehr Ansichten","more.t":"Jede Einstellung hat ihre Seite",
+ gal:[["Anrufe", "Anrufliste mit Suche und Filter"],["Nebenstellen","Liste mit Filter nach Status"],["Gruppen & Ketten","Gruppen, Ketten und Kennziffern"],["Trunks & Routing","Provider, Vorwahlen, Zeitpläne"],["Tasten pro Person","Vorlage plus eigene Tasten"],["Ansagen & Musik","Ansagen je Sprache und Playlists"],["Telefone","Alle Geräte und die Provisionierungs-Adresse"],["Protokoll","Live mitlesen, filtern, exportieren"],["Einstellungen","Ports, Updates, Benutzer, Zertifikat"]],
+ "steps.t":"In drei Minuten startklar",
+ steps:[["ZIP entpacken","Die Datei <code>CapyPBX-…-windows-x64.zip</code> von GitHub laden und in einen Ordner entpacken."],["Doppelklick","<code>capypbx.exe</code> starten. Datenbank, Schlüssel und Protokolle legt die Anlage selbst im Ordner <code>data</code> an."],["Anmelden","Der Browser öffnet sich. Mit <code>admin</code> und dem angezeigten Passwort anmelden, Nebenstellen anlegen, Telefone einstecken."]],
+ "faq.k":"Häufige Fragen","faq.t":"Gut zu wissen",
+ faq:[["Was kostet CapyPBX?","Nichts. Die Anlage ist quelloffen unter der MIT-Lizenz. Sie brauchen nur einen SIP-Anschluss bei einem Provider Ihrer Wahl und Telefone."],["Kann die Anlage Konferenzen und Aufzeichnungen?","Ja. Konferenzräume mit PIN und Leitung sind eingebaut, ebenso die Gesprächsaufzeichnung als Stereo-WAV: automatisch, pro Nebenstelle oder auf Wunsch per *1 im Gespräch, mit Ansage und automatischem Löschen nach einer frei wählbaren Frist."],["Welche Hardware brauche ich?","Einen kleinen PC oder eine virtuelle Maschine mit Windows 10/11 oder Windows Server 2016 und neuer. Fertige Downloads gibt es für Windows und Linux. Für macOS bauen Sie die Anlage mit Go selbst aus dem Quellcode."],["Welche Telefone funktionieren?","Yealink-Telefone richten sich vollautomatisch ein. Andere SIP-Telefone melden Sie mit den angezeigten Zugangsdaten von Hand an."],["Welche Provider gehen?","Jeder SIP-Trunk mit Registrierung. Die Dokumentation zeigt Beispiele, auch für Anlagenanschlüsse mit Durchwahlen."],["Wo liegen meine Daten?","Ausschließlich auf Ihrem Rechner im Ordner data. Auch die Sprachausgabe nutzt das Betriebssystem. Nur die Update-Prüfung fragt einmal am Tag bei GitHub nach, und die lässt sich abschalten."],["Wie mache ich Updates?","Programm beenden, die neue capypbx.exe einsetzen, starten. Ihre Daten bleiben, wie sie sind. Die Übersicht sagt Ihnen, wenn eine neue Version da ist."],["Kann ich die Anlage mit einer KI bedienen?","Ja, wenn Sie das möchten. Der eingebaute MCP-Server verbindet Programme wie Claude, Codex oder VS Code im lokalen Netzwerk, ist aber ab Werk ausgeschaltet. Wichtig zu wissen: Was der Agent liest, etwa Namen und Rufnummern, geht an den Anbieter der KI. Die letzten Ziffern externer Nummern lassen sich verbergen."],["Wie weit ist das Projekt?","Alle Funktionen dieser Seite sind gebaut und automatisch getestet. Version 1.0 ist die erste Ausgabe. Breite Tests mit echten Telefonen und Providern stehen noch aus: Probieren Sie die Anlage deshalb erst neben Ihrer bisherigen aus."]],
+ "fin.t":"Rufus wartet schon auf Ihren ersten Anruf.","fin.s":"Laden Sie CapyPBX kostenlos herunter und probieren Sie die Anlage auf einem PC im Büro aus. Wenn sie Ihnen gefällt, bleibt sie einfach.",
+ "foot.a":"Freie SIP-Telefonanlage, MIT-Lizenz","foot.docs":"Dokumentation","foot.b":"Bildschirmfotos zeigen die echte Oberfläche mit Beispieldaten. Yealink ist eine Marke des jeweiligen Inhabers. CapyPBX ist ein unabhängiges Projekt ohne Verbindung zu Yealink.",
+ close:"Schließen",prev:"Zurück",next:"Weiter",lang:"Sprache",view:"Ansicht",nav:"Seite"
+},
+en:{
+ "nav.tour":"Tour","nav.feat":"Features","nav.api":"API","nav.ai":"AI agents","nav.faq":"FAQ","cta.short":"Download","cta.dl":"Download for free","cta.tour":"Take the tour","cta.src":"Source code on GitHub",
+ "hero.t":"The phone system that simply runs.",
+ "hero.s":"Start one file, the browser opens, done. Extensions, call chains, queues, voice menus, voicemail to email, conference rooms and call recording. Yealink phones set themselves up when you plug them in. No installation, no subscription, no cloud.",
+ pills:["Free and open source (MIT)","Windows, Linux, macOS (build it yourself)","Interface in 10 languages"],
+ pills2:["Version 1.0","Unzip and start","No per-extension licence fees"],
+ "n1.t":"Becker & Söhne is calling","n1.s":"Name from the phonebook · Support, position 1",
+ "n2.t":"New phone found","n2.s":"T46U fetches its account and keys itself",
+ "n3.t":"Message by email","n3.s":"Support mailbox · 0:42 · audio attached",
+ "why.k":"Why CapyPBX","why.t":"Telephony that takes care of itself",
+ "why.s":"Built for offices, practices, law firms and workshops that want to run their own phones without becoming telecom specialists.",
+ bens:[["1","file, no installation","The whole system is one program with a built-in database. Unzip, double-click, go."],["2 min","until the phone rings","Yealink phones find the system on the network and fetch their account, keys, phonebook and time."],["€0","licence fees","Open source under the MIT licence. No fee per extension, no subscription, no hidden add-ons."],["100%","on your premises","Everything runs on your computer. Even text to speech uses the operating system, nothing goes to the internet."],["10","interface languages","German, English, Spanish, French, Italian, Dutch, Polish, Portuguese, Turkish and Czech."],["Every","feature via API","The web interface uses the same REST API as your own programs. With OpenAPI docs and live events."]],
+ "tour.k":"Tour","tour.t":"What your day on the phone looks like",
+ "tour.s":"Real screenshots of the system with sample data. Click an image to see it large.",
+ tour:[["Overview","Everything important at a glance","Active calls, calls per hour, missed calls, new messages and the state of your lines. Everything updates live, without reloading.",["Live calls","Calls today","Trunk status","Update notice"]],["Extensions","See who is on the phone","Every extension with status, other party and device. One click shows details, recent calls and actions like do not disturb or hang up.",["Available, on a call, ringing","Call forwarding","Codecs G.722, Opus","Dialing permissions"]],["Call chains","Who rings when? You say it once","Drag the steps into order: reception first, then the back office, then sales, finally voicemail. The system explains in plain sentences what will happen.",["Plain-language preview","Earlier steps keep ringing","External numbers","No duplicate calls"]],["Queues","No more busy signal in support","Callers hear music and their place in the queue. Agents log in and out with a key, and you see service level and wait times live.",["Position announcements","Agent pause *47","Overflow after a timeout","Service level"]],["Voice menus","“For support, press 2”","Menus with submenus, language choice and direct dial. The test call simulator plays through the menu without a phone, so everything is right before the first customer calls.",["Test call simulator","Submenus","Language choice","Direct dial"]],["Phones","Plug in, assign, done","New Yealink phones appear in the list by themselves. Keep your own settings in templates and see the exact file the phone downloads, live.",["Plug and play","Templates per model","Firmware updates","Restart with a click"]],["Keys","Lay out keys like a picture","The phone appears as a picture with its real keys. Click, pick a function, done: busy lamp for a colleague, speed dial, voicemail, do not disturb. One template serves a whole team and follows the person to every phone, and personal keys take priority.",["Click and drag","Templates per team","Follows the person","Live file preview"]],["Phonebook","Names instead of numbers","One phonebook for all phones. Incoming calls show the name, speed dial *0 reaches any contact, and VIPs go straight to the right person.",["Import from CSV and vCard","Speed dial","VIP routing","Shown on the phone"]],["Voicemail","No message gets lost","Every extension and every hotline can have a mailbox. New messages light the lamp on the phone and arrive by email as an audio file.",["Email with attachment","Message waiting lamp","Listen with *97","PIN protection"]],["Security","Attackers stay out","The built-in Fail2ban bans addresses after failed phone, web and API logins, with growing ban times and an allowlist.",["Automatic bans","Allowlist for the office LAN","TLS for SIP","User roles"]],["Backups","Saved at night, back in an emergency","Daily backups kept by days, weeks and months. Encrypted on a network share, SFTP or S3. Before restoring you see what is inside.",["Schedule","AES-256","NAS, SFTP, S3","Preview before restore"]]],
+ "st.k":"For your callers","st.t":"What callers notice without knowing why",
+ stories:[["Every call reaches someone","Call chains, groups and forwarding make sure nothing rings into the void. Reception busy? The back office rings. Nobody answers? Voicemail takes over. After hours and on holidays a different route kicks in automatically.",["Ring groups: all at once, in order, longest idle or round robin","Pick up with *8 in your group, **101 for a specific phone","Blind and attended transfer"]],["Waiting feels shorter","Instead of a busy signal, callers hear a friendly greeting, their place in the queue and music from your own playlist. If it takes too long, the call moves on to a group or to voicemail.",["Upload prompts, record them on the phone or generate them from text","Hold music with shuffle and interjected announcements","Prompts in several languages"]],["Messages find you","Out of reach and still not missing a thing. The message lands in your inbox as an audio file, the lamp on the phone lights up, and you listen on the phone or in the browser.",["Own greeting per mailbox","Mailboxes with their own number, for example for support","Delete automatically after sending if you like"]],["New phones without a manual","Unpack, plug in, assign an extension. Account, function keys, colleagues' busy lamps, phonebook and time arrive on their own. If you like, set your own settings in templates.",["Busy lamps (BLF) with pickup and transfer","Function keys suggested from your groups","Assign keys with a click, the template follows the person"]]],
+ "all.k":"Features","all.t":"Everything an office needs, included",
+ "all.s":"No add-on modules, no paid tiers. This is what you get.",
+ cats:[["Telephony",["Extensions with live status","SIP over UDP, TCP and TLS","HD voice with G.722 and Opus","Transfer, pickup, hold with music","Forwarding when busy, unanswered or offline","Dialing permissions down to premium numbers, emergency always"]],["Call features",["Conference rooms with PIN, host and mute","Call recording, automatic or with *1","Park calls and take them on any phone","Block list for nuisance and anonymous callers","Forwarding, do not disturb, withhold number by code","Every feature code configurable"]],["Reachability",["Ring groups with four strategies","Call chains with steps and a plain-language preview","Queues with agents and service level","Voice menus with submenus and simulator","Schedules with holidays","Direct numbers to any target"]],["Prompts & voicemail",["Built-in system prompts in German and English","Upload, record or generate prompts from text","Hold music playlists","Voicemail to email with the audio file","Message waiting lamp on the phone"]],["Phones & phonebook",["Yealink auto provisioning and plug and play","DHCP option 66","Visual key editor with templates per team","Function keys and busy lamps","Shared phonebook with CSV and vCard import","Caller names, speed dial, VIP routing"]],["Security",["Fail2ban for SIP, web and API","Growing ban times and an allowlist","Encrypted passwords in the database","Users with admin, operator and viewer roles","Your own or a self-signed TLS certificate"]],["Operations",["One portable program file","Built-in SQLite database","Scheduled, encrypted backups to NAS, SFTP or S3","Live log with filter and export","Update notice right on the dashboard"]],["Integration",["REST API under /api/v1","Interactive OpenAPI docs at /api/docs","WebSocket events for calls and status","API keys with permissions","Several SIP trunks with fallback","MCP server for AI agents, with approval"]],["Ease of use",["Interface in 10 languages, chosen per user","Checked for accessibility: keyboard and contrast","Live updates without reloading","Plain-language explanations instead of jargon","Rufus helps out when a list is empty"]]],
+ "soon.k":"Coming soon","soon.t":"Natural voice.","soon.s":"Prompts generated from text will soon sound like a person speaking.",
+ "api.k":"For developers","api.t":"Anything the interface can do, your program can too",
+ "api.s":"The web interface has no special access. It uses the same API as your CRM, your wall display or your script.",
+ "api.c1":"All extensions with status","api.c2":"Who is waiting in support right now?","api.c3":"Live call events","api.c4":"Interactive docs in the browser",
+ apil:["API keys with permissions: read, control calls, everything","An OpenAPI file to generate clients in C#, TypeScript or Go","Live events over WebSocket, filterable by type","Changes go to the audit log"],
+ "ai.k":"AI agents","ai.t":"Just ask your phone system",
+ "ai.s":"Claude, Codex, VS Code and other AI programs connect straight to CapyPBX through the built-in MCP server. You write in your own words, the agent looks it up or gets it done.",
+ aiask:["Who called today and reached nobody?", "Which phones are not registered right now?", "Forward 101 to 102 when nobody answers.", "Create extension 107 for Greta Lang."],
+ ailv:[["Read", "Look up calls, extensions, phones and queues."], ["Harmless changes", "Do not disturb, internal forwarding or blocking a number."], ["With approval", "For anything bigger the agent only makes a proposal. It happens once you agree."]],
+ aick:["Off until you switch it on", "Reachable in the local network only, never from the internet", "Passwords, PINs and recordings stay out of reach for agents", "Every change is logged, and most can be undone"],
+ aicap:"Settings · AI agents",
+ "codes.t":"Feature codes","codes.s":"What your team can dial on the phone.",
+ codes:[["*8","Pick up a call in your own group"],["**101","Pick up the call ringing at 101"],["*97","Listen to your voicemail"],["*98","Record a prompt on the phone"],["*45 / *46","Log in to or out of queues"],["*47","Pause in the queue"],["*012","Call the contact with speed dial 12"],["*21 / *61 / *67","Forward: always, no answer, busy"],["*76","Do not disturb on/off"],["*31 / *32","Withhold your number once or permanently"],["*30","Block the last caller"],["70","Park a call, take it with 71 to 79"],["*1","During a call: start or pause recording"]],
+ "copy":"Copy","copied":"Copied",
+ "more.k":"More screens","more.t":"Every setting has its page",
+ gal:[["Calls", "Call list with search and filters"],["Extensions","List with a status filter"],["Groups & chains","Groups, chains and feature codes"],["Trunks & routing","Providers, prefixes, schedules"],["Keys per person","Template plus personal keys"],["Prompts & music","Prompts per language and playlists"],["Phones","All devices and the provisioning address"],["Log","Read live, filter, export"],["Settings","Ports, updates, users, certificate"]],
+ "steps.t":"Ready in three minutes",
+ steps:[["Unzip","Download <code>CapyPBX-…-windows-x64.zip</code> from GitHub and unzip it into a folder."],["Double-click","Start <code>capypbx.exe</code>. It creates its database, keys and logs in the <code>data</code> folder by itself."],["Sign in","The browser opens. Sign in as <code>admin</code> with the password shown, add extensions, plug in your phones."]],
+ "faq.k":"FAQ","faq.t":"Good to know",
+ faq:[["What does CapyPBX cost?","Nothing. It is open source under the MIT licence. All you need is a SIP line from a provider of your choice, and phones."],["Can it do conferences and call recording?","Yes. Conference rooms with PIN and host are built in, and so is call recording as stereo WAV: automatic, per extension or on demand with *1 during the call, with an announcement and automatic deletion after a period you choose."],["What hardware do I need?","A small PC or virtual machine with Windows 10/11 or Windows Server 2016 or newer. Ready-made downloads are available for Windows and Linux. For macOS, you build it yourself from the source code with Go."],["Which phones work?","Yealink phones set themselves up automatically. Other SIP phones can be registered by hand with the credentials shown."],["Which providers work?","Any SIP trunk with registration. The documentation has examples, including trunk lines with direct dial numbers."],["Where is my data?","Only on your computer, in the data folder. Even text to speech uses the operating system. Only the update check asks GitHub once a day, and you can turn it off."],["How do I update?","Stop the program, put in the new capypbx.exe, start it. Your data stays as it is. The dashboard tells you when a new version is out."],["Can I run the PBX with an AI?","Yes, if you want to. The built-in MCP server connects programs such as Claude, Codex or VS Code in the local network, and it is off by default. Good to know: whatever the agent reads, such as names and numbers, goes to the AI provider. The last digits of external numbers can be hidden."],["How far along is the project?","Everything on this page is built and covered by automatic tests. Version 1.0 is the first release. Broad testing with real phones and providers is still to come, so try it next to your current system first."]],
+ "fin.t":"Rufus is ready for your first call.","fin.s":"Download CapyPBX for free and try it on an office PC. If you like it, it simply stays.",
+ "foot.a":"Free SIP phone system, MIT licence","foot.docs":"Documentation","foot.b":"Screenshots show the real interface with sample data. Yealink is a trademark of its owner. CapyPBX is an independent project, not affiliated with Yealink.",
+ close:"Close",prev:"Previous",next:"Next",lang:"Language",view:"Screen",nav:"Page"
+},
+es:{
+ "nav.tour":"Recorrido","nav.feat":"Funciones","nav.api":"API","nav.ai":"Agentes de IA","nav.faq":"Preguntas","cta.short":"Descargar","cta.dl":"Descargar gratis","cta.tour":"Ver el recorrido","cta.src":"Código fuente en GitHub",
+ "hero.t":"La centralita que simplemente funciona.",
+ "hero.s":"Arrancas un solo archivo, se abre el navegador y listo. Extensiones, cadenas de llamada, colas, menús de voz, buzón con aviso por correo, salas de conferencia y grabación de llamadas. Los teléfonos Yealink se configuran solos al conectarlos. Sin instalación, sin suscripción, sin nube.",
+ pills:["Gratis y de código abierto (MIT)","Windows, Linux, macOS (compilación propia)","Interfaz en 10 idiomas"],
+ pills2:["Version 1.0","Descomprimir y arrancar","Sin licencias por extensión"],
+ "n1.t":"Llama Becker & Söhne","n1.s":"Nombre de la agenda · Soporte, puesto 1",
+ "n2.t":"Nuevo teléfono detectado","n2.s":"El T46U se descarga cuenta y teclas solo",
+ "n3.t":"Mensaje por correo","n3.s":"Buzón Soporte · 0:42 · con audio adjunto",
+ "why.k":"Por qué CapyPBX","why.t":"Telefonía que se cuida sola",
+ "why.s":"Pensada para oficinas, consultas, despachos y talleres que quieren gestionar su propia telefonía sin convertirse en especialistas.",
+ bens:[["1","archivo, sin instalación","Toda la centralita es un solo programa con base de datos integrada. Descomprimir, doble clic y a funcionar."],["2 min","hasta que suena el teléfono","Los Yealink encuentran la centralita en la red y se descargan cuenta, teclas, agenda y hora."],["0 €","en licencias","Código abierto con licencia MIT. Sin cuota por extensión, sin suscripción, sin módulos ocultos."],["100 %","en tu casa","Todo funciona en tu ordenador. Incluso la voz sintética usa el sistema operativo; nada sale a internet."],["10","idiomas en la interfaz","Alemán, inglés, español, francés, italiano, neerlandés, polaco, portugués, turco y checo."],["Cada","función por API","La interfaz web usa la misma API REST que tus programas. Con documentación OpenAPI y eventos en vivo."]],
+ "tour.k":"Recorrido","tour.t":"Así es tu día a día al teléfono",
+ "tour.s":"Capturas reales de la centralita con datos de ejemplo. Haz clic en una imagen para verla en grande.",
+ tour:[["Resumen","Lo importante de un vistazo","Llamadas en curso, llamadas por hora, perdidas, mensajes nuevos y el estado de tus líneas. Todo se actualiza en vivo, sin recargar.",["Llamadas en vivo","Llamadas de hoy","Estado de troncales","Aviso de actualización"]],["Extensiones","Mira quién está hablando","Cada extensión con estado, interlocutor y equipo. Un clic muestra detalles, últimas llamadas y acciones como no molestar o colgar.",["Libre, en llamada, sonando","Desvío de llamadas","Códecs G.722, Opus","Permisos de marcación"]],["Cadenas de llamada","¿Quién suena y cuándo? Lo dices una vez","Ordena las etapas arrastrando: primero recepción, luego administración, luego ventas y al final el buzón. La centralita explica con frases claras lo que pasará.",["Vista previa en lenguaje claro","Las etapas anteriores siguen sonando","Números externos","Sin llamadas duplicadas"]],["Colas","Se acabó el tono de ocupado en soporte","Quien llama oye música y su puesto en la cola. Los agentes entran y salen con una tecla y ves el nivel de servicio y las esperas en vivo.",["Aviso de posición","Pausa de agente *47","Desbordamiento por tiempo","Nivel de servicio"]],["Menús de voz","«Para soporte, pulse 2»","Menús con submenús, elección de idioma y marcación directa. El simulador de llamadas recorre el menú sin teléfono para que todo esté bien antes de que llame el primer cliente.",["Simulador de llamadas","Submenús","Elección de idioma","Marcación directa"]],["Teléfonos","Conectar, asignar, listo","Los Yealink nuevos aparecen solos en la lista. Guarda tus ajustes en plantillas y ve en vivo el archivo exacto que descarga el teléfono.",["Plug and play","Plantillas por modelo","Actualizar firmware","Reinicio con un clic"]],["Teclas","Teclas a la vista, como en el teléfono","El teléfono aparece como imagen con sus teclas reales. Clic, eliges la función y listo: luz de ocupado de un compañero, marcación rápida, buzón, no molestar. Una plantilla sirve para todo un equipo y sigue a la persona a cualquier teléfono; las teclas propias tienen prioridad.",["Clic y arrastrar","Plantillas por equipo","Sigue a la persona","Vista previa del archivo"]],["Agenda","Nombres en lugar de números","Una agenda para todos los teléfonos. Las llamadas entrantes muestran el nombre, la marcación rápida *0 llega a cualquier contacto y los VIP van directos a la persona adecuada.",["Importar CSV y vCard","Marcación rápida","Desvío VIP","Visible en el teléfono"]],["Buzón de voz","Ningún mensaje se pierde","Cada extensión y cada línea de atención puede tener buzón. Los mensajes nuevos encienden la luz del teléfono y llegan por correo como audio.",["Correo con adjunto","Luz de mensaje","Escuchar con *97","Protección con PIN"]],["Seguridad","Los atacantes se quedan fuera","Fail2ban integrado bloquea direcciones tras fallos de acceso del teléfono, la web y la API, con bloqueos cada vez más largos y lista de excepciones.",["Bloqueos automáticos","Excepción para la red de la oficina","TLS para SIP","Roles de usuario"]],["Copias de seguridad","Guardado de noche, de vuelta en una emergencia","Copia diaria conservada por días, semanas y meses. Cifrada en una unidad de red, SFTP o S3. Antes de restaurar ves lo que contiene.",["Programación","AES-256","NAS, SFTP, S3","Vista previa al restaurar"]]],
+ "st.k":"Para quien te llama","st.t":"Lo que notan tus clientes sin saber por qué",
+ stories:[["Cada llamada encuentra a alguien","Cadenas, grupos y desvíos evitan que el teléfono suene en vano. ¿Recepción ocupada? Suena administración. ¿Nadie contesta? Atiende el buzón. Fuera de horario y en festivos se activa otra ruta automáticamente.",["Grupos: todos a la vez, en orden, más tiempo libre o rotativo","Capturar con *8 en tu grupo, **101 una extensión concreta","Transferencia directa y con consulta"]],["La espera se hace más corta","En vez de tono de ocupado, quien llama oye un saludo amable, su puesto en la cola y música de tu propia lista. Si tarda demasiado, la llamada pasa a un grupo o al buzón.",["Sube locuciones, grábalas en el teléfono o créalas a partir de texto","Música en espera con orden aleatorio y avisos intercalados","Locuciones en varios idiomas"]],["Los mensajes te encuentran","Aunque no estés, no te pierdes nada. El mensaje llega a tu correo como audio, se enciende la luz del teléfono y lo escuchas en el teléfono o en el navegador.",["Saludo propio por buzón","Buzones con número propio, por ejemplo para soporte","Borrado automático tras el envío si lo deseas"]],["Teléfonos nuevos sin manual","Desembalar, conectar y asignar una extensión. Cuenta, teclas de función, luces de ocupado de los compañeros, agenda y hora llegan solas. Si quieres, fija tus ajustes en plantillas.",["Luces de ocupado (BLF) con captura y transferencia","Teclas sugeridas a partir de tus grupos","Teclas con un clic; la plantilla sigue a la persona"]]],
+ "all.k":"Funciones","all.t":"Todo lo que una oficina necesita, incluido",
+ "all.s":"Sin módulos extra ni niveles de pago. Esto es lo que recibes.",
+ cats:[["Telefonía",["Extensiones con estado en vivo","SIP por UDP, TCP y TLS","Voz HD con G.722 y Opus","Transferir, capturar, retener con música","Desvío si ocupado, sin respuesta o desconectado","Permisos de marcación hasta números especiales; emergencias siempre"]],["Funciones de llamada",["Salas de conferencia con PIN, moderador y silencio","Grabación de llamadas automática o con *1","Aparcar llamadas y recogerlas en cualquier teléfono","Lista de bloqueo para llamadas molestas y anónimas","Desvío, no molestar y ocultar número con códigos","Todos los códigos configurables"]],["Disponibilidad",["Grupos de llamada con cuatro estrategias","Cadenas por etapas con vista previa en lenguaje claro","Colas con agentes y nivel de servicio","Menús de voz con submenús y simulador","Horarios con festivos","Números directos a cualquier destino"]],["Locuciones y buzón",["Locuciones de sistema en alemán e inglés","Subir, grabar o generar locuciones desde texto","Listas de música en espera","Buzón con correo y archivo de audio","Luz de mensaje en el teléfono"]],["Teléfonos y agenda",["Autoaprovisionamiento Yealink y plug and play","Opción DHCP 66","Editor visual de teclas con plantillas por equipo","Teclas de función y luces de ocupado","Agenda común con importación CSV y vCard","Nombre del llamante, marcación rápida, desvío VIP"]],["Seguridad",["Fail2ban para SIP, web y API","Bloqueos crecientes y lista de excepciones","Contraseñas cifradas en la base de datos","Usuarios con roles administrador, operador y lector","Certificado TLS propio o autogenerado"]],["Operación",["Un único programa portátil","Base de datos SQLite integrada","Copias programadas y cifradas en NAS, SFTP o S3","Registro en vivo con filtro y exportación","Aviso de actualización en el resumen"]],["Integración",["API REST en /api/v1","Documentación OpenAPI interactiva en /api/docs","Eventos WebSocket de llamadas y estado","Claves de API con permisos","Varios troncales SIP con respaldo","Servidor MCP para agentes de IA, con aprobación"]],["Manejo",["Interfaz en 10 idiomas, a elegir por usuario","Revisada en accesibilidad: teclado y contraste","Actualización en vivo sin recargar","Explicaciones claras en lugar de jerga","Rufus echa una mano cuando una lista está vacía"]]],
+ "soon.k":"Muy pronto","soon.t":"Voz natural.","soon.s":"Las locuciones generadas desde texto sonarán pronto como una persona.",
+ "api.k":"Para desarrolladores","api.t":"Todo lo que hace la interfaz, también lo hace tu programa",
+ "api.s":"La interfaz web no tiene acceso especial. Usa la misma API que tu CRM, tu pantalla mural o tu script.",
+ "api.c1":"Todas las extensiones con estado","api.c2":"¿Quién espera ahora en soporte?","api.c3":"Eventos de llamada en vivo","api.c4":"Documentación interactiva en el navegador",
+ apil:["Claves de API con permisos: leer, controlar llamadas, todo","Un archivo OpenAPI para generar clientes en C#, TypeScript o Go","Eventos en vivo por WebSocket, filtrables por tipo","Los cambios quedan en el registro de auditoría"],
+ "ai.k":"Agentes de IA","ai.t":"Pregúntale a tu centralita",
+ "ai.s":"Claude, Codex, VS Code y otros programas de IA se conectan directamente a CapyPBX con el servidor MCP integrado. Escribes con tus palabras y el agente lo consulta o lo hace.",
+ aiask:["¿Quién ha llamado hoy sin que nadie contestara?", "¿Qué teléfonos no están registrados ahora?", "Desvía la 101 a la 102 si nadie contesta.", "Crea la extensión 107 para Greta Lang."],
+ ailv:[["Leer", "Consultar llamadas, extensiones, teléfonos y colas."], ["Cambios inofensivos", "No molestar, desvío interno o bloquear un número."], ["Con aprobación", "Para cambios mayores el agente solo propone. Se hace cuando tú lo apruebas."]],
+ aick:["Desactivado hasta que lo actives", "Accesible solo en la red local, nunca desde internet", "Contraseñas, PIN y grabaciones quedan fuera de su alcance", "Cada cambio queda registrado y la mayoría se puede deshacer"],
+ aicap:"Ajustes · Agentes de IA",
+ "codes.t":"Códigos en el teléfono","codes.s":"Lo que tu equipo puede marcar.",
+ codes:[["*8","Capturar una llamada de tu grupo"],["**101","Capturar la llamada que suena en la 101"],["*97","Escuchar el buzón"],["*98","Grabar una locución en el teléfono"],["*45 / *46","Entrar o salir de las colas"],["*47","Pausa en la cola"],["*012","Llamar al contacto con marcación rápida 12"],["*21 / *61 / *67","Desviar: siempre, sin respuesta, ocupado"],["*76","No molestar sí/no"],["*31 / *32","Ocultar tu número una vez o siempre"],["*30","Bloquear al último llamante"],["70","Aparcar una llamada, recogerla con 71 a 79"],["*1","En llamada: iniciar o pausar la grabación"]],
+ "copy":"Copiar","copied":"Copiado",
+ "more.k":"Más pantallas","more.t":"Cada ajuste tiene su página",
+ gal:[["Llamadas", "Lista con búsqueda y filtros"],["Extensiones","Lista con filtro por estado"],["Grupos y cadenas","Grupos, cadenas y códigos"],["Troncales y rutas","Proveedores, prefijos, horarios"],["Teclas por persona","Plantilla más teclas propias"],["Locuciones y música","Locuciones por idioma y listas"],["Teléfonos","Todos los equipos y la dirección de aprovisionamiento"],["Registro","En vivo, con filtro y exportación"],["Ajustes","Puertos, actualizaciones, usuarios, certificado"]],
+ "steps.t":"Lista en tres minutos",
+ steps:[["Descomprimir","Descarga <code>CapyPBX-…-windows-x64.zip</code> de GitHub y descomprímelo en una carpeta."],["Doble clic","Arranca <code>capypbx.exe</code>. Crea sola su base de datos, claves y registros en la carpeta <code>data</code>."],["Entrar","Se abre el navegador. Entra como <code>admin</code> con la contraseña mostrada, crea extensiones y conecta los teléfonos."]],
+ "faq.k":"Preguntas frecuentes","faq.t":"Conviene saber",
+ faq:[["¿Cuánto cuesta CapyPBX?","Nada. Es código abierto con licencia MIT. Solo necesitas una línea SIP del proveedor que elijas y teléfonos."],["¿Tiene conferencias y grabación de llamadas?","Sí. Incluye salas de conferencia con PIN y moderador, y grabación de llamadas en WAV estéreo: automática, por extensión o a petición con *1 durante la llamada, con aviso y borrado automático tras el plazo que elijas."],["¿Qué hardware necesito?","Un PC pequeño o una máquina virtual con Windows 10/11 o Windows Server 2016 o posterior. Hay descargas listas para Windows y Linux. Para macOS, puedes compilarla tú mismo con Go a partir del código fuente."],["¿Qué teléfonos funcionan?","Los Yealink se configuran solos. Otros teléfonos SIP se registran a mano con los datos de acceso que se muestran."],["¿Qué proveedores sirven?","Cualquier troncal SIP con registro. La documentación incluye ejemplos, también para líneas con números directos."],["¿Dónde están mis datos?","Solo en tu ordenador, en la carpeta data. Incluso la voz sintética usa el sistema operativo. Solo la comprobación de actualizaciones consulta GitHub una vez al día, y puedes desactivarla."],["¿Cómo actualizo?","Cierra el programa, pon el nuevo capypbx.exe y arráncalo. Tus datos se quedan como están. El resumen te avisa cuando hay una versión nueva."],["¿Puedo manejar la centralita con una IA?","Sí, si quieres. El servidor MCP integrado conecta programas como Claude, Codex o VS Code en la red local y viene desactivado. Conviene saberlo: lo que lee el agente, como nombres y números, llega al proveedor de la IA. Se pueden ocultar las últimas cifras de los números externos."],["¿En qué punto está el proyecto?","Todas las funciones de esta página están hechas y cubiertas por pruebas automáticas. La versión 1.0 es la primera edición. Aún faltan pruebas amplias con teléfonos y proveedores reales, así que pruébala primero junto a tu centralita actual."]],
+ "fin.t":"Rufus ya espera tu primera llamada.","fin.s":"Descarga CapyPBX gratis y pruébala en un PC de la oficina. Si te gusta, se queda.",
+ "foot.a":"Centralita SIP libre, licencia MIT","foot.docs":"Documentación","foot.b":"Las capturas muestran la interfaz real con datos de ejemplo. Yealink es una marca de su titular. CapyPBX es un proyecto independiente, sin relación con Yealink.",
+ close:"Cerrar",prev:"Anterior",next:"Siguiente",lang:"Idioma",view:"Pantalla",nav:"Página"
+},
+fr:{
+ "nav.tour":"Visite","nav.feat":"Fonctions","nav.api":"API","nav.ai":"Agents IA","nav.faq":"Questions","cta.short":"Télécharger","cta.dl":"Télécharger gratuitement","cta.tour":"Faire la visite","cta.src":"Code source sur GitHub",
+ "hero.t":"Le standard téléphonique qui tourne, tout simplement.",
+ "hero.s":"On lance un seul fichier, le navigateur s’ouvre, c’est prêt. Postes, chaînes d’appel, files d’attente, menus vocaux, messagerie avec envoi par e-mail, salles de conférence et enregistrement des appels. Les téléphones Yealink se configurent seuls dès qu’on les branche. Sans installation, sans abonnement, sans cloud.",
+ pills:["Gratuit et open source (MIT)","Windows, Linux, macOS (à compiler soi-même)","Interface en 10 langues"],
+ pills2:["Version 1.0","Décompresser et lancer","Aucune licence par poste"],
+ "n1.t":"Becker & Söhne appelle","n1.s":"Nom tiré de l’annuaire · Support, position 1",
+ "n2.t":"Nouveau téléphone détecté","n2.s":"Le T46U récupère seul compte et touches",
+ "n3.t":"Message par e-mail","n3.s":"Boîte Support · 0:42 · audio en pièce jointe",
+ "why.k":"Pourquoi CapyPBX","why.t":"Une téléphonie qui s’occupe d’elle-même",
+ "why.s":"Conçu pour les bureaux, cabinets, études et ateliers qui veulent gérer leur téléphonie eux-mêmes sans devenir spécialistes.",
+ bens:[["1","fichier, aucune installation","Tout le standard tient dans un programme avec base de données intégrée. Décompresser, double-cliquer, c’est parti."],["2 min","avant que ça sonne","Les Yealink trouvent le standard sur le réseau et récupèrent compte, touches, annuaire et heure."],["0 €","de licence","Open source sous licence MIT. Pas de frais par poste, pas d’abonnement, pas de module caché."],["100 %","chez vous","Tout tourne sur votre ordinateur. Même la synthèse vocale utilise le système, rien ne part sur internet."],["10","langues d’interface","Allemand, anglais, espagnol, français, italien, néerlandais, polonais, portugais, turc et tchèque."],["Chaque","fonction par API","L’interface web utilise la même API REST que vos programmes. Avec documentation OpenAPI et événements en direct."]],
+ "tour.k":"Visite","tour.t":"Votre quotidien au téléphone",
+ "tour.s":"Vraies captures du standard avec des données d’exemple. Cliquez sur une image pour l’agrandir.",
+ tour:[["Vue d’ensemble","L’essentiel d’un coup d’œil","Appels en cours, appels par heure, appels manqués, nouveaux messages et état de vos lignes. Tout se met à jour en direct, sans recharger.",["Appels en direct","Appels du jour","État des trunks","Avis de mise à jour"]],["Postes","Voir qui est au téléphone","Chaque poste avec son état, son correspondant et son appareil. Un clic affiche les détails, les derniers appels et des actions comme ne pas déranger ou raccrocher.",["Libre, en ligne, sonne","Renvoi d’appel","Codecs G.722, Opus","Droits de numérotation"]],["Chaînes d’appel","Qui sonne et quand ? Vous le dites une fois","Ordonnez les étapes par glisser-déposer : d’abord l’accueil, puis l’administration, puis le commercial, enfin la messagerie. Le standard explique en phrases claires ce qui va se passer.",["Aperçu en langage clair","Les étapes précédentes continuent de sonner","Numéros externes","Pas d’appels en double"]],["Files d’attente","Fini la tonalité occupée au support","Les appelants entendent de la musique et leur position. Les agents se connectent d’une touche, et vous suivez niveau de service et attentes en direct.",["Annonce de position","Pause agent *47","Débordement après délai","Niveau de service"]],["Menus vocaux","« Pour le support, tapez 2 »","Menus avec sous-menus, choix de langue et numérotation directe. Le simulateur d’appel parcourt le menu sans téléphone pour que tout soit juste avant le premier client.",["Simulateur d’appel","Sous-menus","Choix de langue","Numérotation directe"]],["Téléphones","Brancher, attribuer, c’est fait","Les nouveaux Yealink apparaissent seuls dans la liste. Gardez vos réglages dans des modèles et voyez en direct le fichier exact que le téléphone télécharge.",["Plug and play","Modèles par appareil","Mises à jour du firmware","Redémarrage en un clic"]],["Touches","Des touches comme sur le téléphone","Le téléphone s’affiche en image avec ses vraies touches. Un clic, une fonction, c’est fait : voyant d’un collègue, numéro abrégé, messagerie, ne pas déranger. Un modèle sert à toute une équipe et suit la personne sur chaque téléphone ; les touches personnelles ont la priorité.",["Cliquer et glisser","Modèles par équipe","Suit la personne","Aperçu du fichier en direct"]],["Annuaire","Des noms plutôt que des numéros","Un annuaire pour tous les téléphones. Les appels entrants affichent le nom, la numérotation rapide *0 joint n’importe quel contact et les VIP arrivent directement à la bonne personne.",["Import CSV et vCard","Numérotation rapide","Routage VIP","Affiché sur le téléphone"]],["Messagerie vocale","Aucun message ne se perd","Chaque poste et chaque ligne d’assistance peut avoir une boîte vocale. Les nouveaux messages allument le voyant du téléphone et arrivent par e-mail en fichier audio.",["E-mail avec pièce jointe","Voyant de message","Écoute avec *97","Protection par PIN"]],["Sécurité","Les attaquants restent dehors","Le Fail2ban intégré bloque les adresses après des échecs de connexion téléphone, web et API, avec des durées croissantes et une liste d’exceptions.",["Blocages automatiques","Exception pour le réseau du bureau","TLS pour SIP","Rôles utilisateurs"]],["Sauvegardes","Sauvegardé la nuit, restauré en cas de pépin","Sauvegarde quotidienne conservée par jours, semaines et mois. Chiffrée sur un partage réseau, en SFTP ou S3. Avant de restaurer, vous voyez ce qu’elle contient.",["Planification","AES-256","NAS, SFTP, S3","Aperçu avant restauration"]]],
+ "st.k":"Pour vos appelants","st.t":"Ce que vos clients remarquent sans savoir pourquoi",
+ stories:[["Chaque appel trouve quelqu’un","Chaînes, groupes et renvois évitent que ça sonne dans le vide. L’accueil est occupé ? L’administration sonne. Personne ne répond ? La messagerie prend le relais. Hors horaires et les jours fériés, un autre chemin s’active automatiquement.",["Groupes : tous ensemble, à la suite, le plus longtemps libre ou à tour de rôle","Interception avec *8 dans votre groupe, **101 pour un poste précis","Transfert direct ou avec consultation"]],["L’attente paraît plus courte","Au lieu d’une tonalité occupée, l’appelant entend un accueil aimable, sa position et la musique de votre propre playlist. Si ça dure trop, l’appel passe à un groupe ou à la messagerie.",["Importer des annonces, les enregistrer au téléphone ou les générer depuis un texte","Musique d’attente aléatoire avec annonces intercalées","Annonces en plusieurs langues"]],["Les messages vous trouvent","Même injoignable, vous ne manquez rien. Le message arrive dans votre boîte e-mail en fichier audio, le voyant s’allume, et vous l’écoutez au téléphone ou dans le navigateur.",["Message d’accueil propre à chaque boîte","Boîtes avec leur propre numéro, par exemple pour le support","Suppression automatique après envoi si vous le souhaitez"]],["De nouveaux téléphones sans notice","Déballer, brancher, attribuer un poste. Compte, touches de fonction, voyants des collègues, annuaire et heure arrivent tout seuls. Si vous voulez, fixez vos propres réglages dans des modèles.",["Voyants d’occupation (BLF) avec interception et transfert","Touches proposées à partir de vos groupes","Touches en un clic, le modèle suit la personne"]]],
+ "all.k":"Fonctions","all.t":"Tout ce dont un bureau a besoin, inclus",
+ "all.s":"Pas de module en option, pas de palier payant. Voici ce que vous obtenez.",
+ cats:[["Téléphonie",["Postes avec état en direct","SIP en UDP, TCP et TLS","Voix HD avec G.722 et Opus","Transfert, interception, mise en attente musicale","Renvoi si occupé, sans réponse ou hors ligne","Droits de numérotation jusqu’aux numéros surtaxés, urgences toujours"]],["Fonctions d’appel",["Salles de conférence avec PIN, animateur et micro coupé","Enregistrement des appels automatique ou avec *1","Parquer un appel et le reprendre sur n’importe quel poste","Liste de blocage pour appels indésirables et anonymes","Renvoi, ne pas déranger, numéro masqué par code","Tous les codes configurables"]],["Joignabilité",["Groupes d’appel avec quatre stratégies","Chaînes par étapes avec aperçu en langage clair","Files d’attente avec agents et niveau de service","Menus vocaux avec sous-menus et simulateur","Plages horaires avec jours fériés","Numéros directs vers n’importe quelle cible"]],["Annonces et messagerie",["Annonces système en allemand et en anglais","Importer, enregistrer ou générer des annonces depuis un texte","Playlists de musique d’attente","Messagerie vers e-mail avec fichier audio","Voyant de message sur le téléphone"]],["Téléphones et annuaire",["Provisioning Yealink automatique et plug and play","Option DHCP 66","Éditeur visuel de touches avec modèles par équipe","Touches de fonction et voyants d’occupation","Annuaire partagé avec import CSV et vCard","Nom de l’appelant, numérotation rapide, routage VIP"]],["Sécurité",["Fail2ban pour SIP, web et API","Blocages croissants et liste d’exceptions","Mots de passe chiffrés dans la base","Utilisateurs avec rôles admin, opérateur et lecteur","Certificat TLS personnel ou auto-signé"]],["Exploitation",["Un seul programme portable","Base de données SQLite intégrée","Sauvegardes planifiées et chiffrées vers NAS, SFTP ou S3","Journal en direct avec filtre et export","Avis de mise à jour dans la vue d’ensemble"]],["Intégration",["API REST sous /api/v1","Documentation OpenAPI interactive sur /api/docs","Événements WebSocket pour appels et états","Clés d’API avec droits","Plusieurs trunks SIP avec secours","Serveur MCP pour agents IA, avec validation"]],["Prise en main",["Interface en 10 langues, au choix de chaque utilisateur","Vérifiée pour l’accessibilité : clavier et contraste","Mises à jour en direct sans recharger","Explications en langage clair plutôt que du jargon","Rufus vous aide quand une liste est vide"]]],
+ "soon.k":"Bientôt","soon.t":"Voix naturelle.","soon.s":"Les annonces générées depuis un texte sonneront bientôt comme une vraie voix.",
+ "api.k":"Pour les développeurs","api.t":"Tout ce que fait l’interface, votre programme le fait aussi",
+ "api.s":"L’interface web n’a aucun accès privilégié. Elle utilise la même API que votre CRM, votre écran mural ou votre script.",
+ "api.c1":"Tous les postes avec leur état","api.c2":"Qui attend au support en ce moment ?","api.c3":"Événements d’appel en direct","api.c4":"Documentation interactive dans le navigateur",
+ apil:["Clés d’API avec droits : lecture, pilotage des appels, tout","Un fichier OpenAPI pour générer des clients en C#, TypeScript ou Go","Événements en direct par WebSocket, filtrables par type","Les modifications vont dans le journal d’audit"],
+ "ai.k":"Agents IA","ai.t":"Posez la question à votre standard",
+ "ai.s":"Claude, Codex, VS Code et d’autres programmes d’IA se connectent directement à CapyPBX grâce au serveur MCP intégré. Vous écrivez avec vos mots, l’agent cherche la réponse ou s’en charge.",
+ aiask:["Qui a appelé aujourd’hui sans joindre personne ?", "Quels téléphones ne sont pas enregistrés en ce moment ?", "Renvoie le 101 vers le 102 si personne ne répond.", "Crée le poste 107 pour Greta Lang."],
+ ailv:[["Lire", "Consulter appels, postes, téléphones et files d’attente."], ["Changements sans risque", "Ne pas déranger, renvoi interne ou blocage d’un numéro."], ["Avec validation", "Pour le reste, l’agent propose seulement. Rien ne se fait sans votre accord."]],
+ aick:["Désactivé tant que vous ne l’activez pas", "Accessible uniquement sur le réseau local, jamais depuis Internet", "Mots de passe, codes PIN et enregistrements restent hors de portée", "Chaque changement est consigné et la plupart sont annulables"],
+ aicap:"Paramètres · Agents IA",
+ "codes.t":"Codes de service","codes.s":"Ce que votre équipe peut composer au téléphone.",
+ codes:[["*8","Intercepter un appel dans votre groupe"],["**101","Intercepter l’appel qui sonne au 101"],["*97","Écouter sa messagerie"],["*98","Enregistrer une annonce au téléphone"],["*45 / *46","Se connecter ou se déconnecter des files"],["*47","Pause dans la file"],["*012","Appeler le contact en numérotation rapide 12"],["*21 / *61 / *67","Renvoi : toujours, sans réponse, occupé"],["*76","Ne pas déranger oui/non"],["*31 / *32","Masquer son numéro une fois ou toujours"],["*30","Bloquer le dernier appelant"],["70","Parquer un appel, le reprendre avec 71 à 79"],["*1","En appel : démarrer ou suspendre l’enregistrement"]],
+ "copy":"Copier","copied":"Copié",
+ "more.k":"Plus d’écrans","more.t":"Chaque réglage a sa page",
+ gal:[["Appels", "Liste avec recherche et filtres"],["Postes","Liste avec filtre par état"],["Groupes et chaînes","Groupes, chaînes et codes"],["Trunks et routage","Opérateurs, préfixes, horaires"],["Touches par personne","Modèle plus touches personnelles"],["Annonces et musique","Annonces par langue et playlists"],["Téléphones","Tous les appareils et l’adresse de provisioning"],["Journal","En direct, filtrable, exportable"],["Paramètres","Ports, mises à jour, utilisateurs, certificat"]],
+ "steps.t":"Prêt en trois minutes",
+ steps:[["Décompresser","Téléchargez <code>CapyPBX-…-windows-x64.zip</code> sur GitHub et décompressez-le dans un dossier."],["Double-clic","Lancez <code>capypbx.exe</code>. Il crée seul sa base, ses clés et ses journaux dans le dossier <code>data</code>."],["Se connecter","Le navigateur s’ouvre. Connectez-vous en <code>admin</code> avec le mot de passe affiché, créez les postes, branchez les téléphones."]],
+ "faq.k":"Questions fréquentes","faq.t":"Bon à savoir",
+ faq:[["Combien coûte CapyPBX ?","Rien. C’est un logiciel open source sous licence MIT. Il vous faut seulement une ligne SIP chez l’opérateur de votre choix, et des téléphones."],["Gère-t-elle les conférences et l’enregistrement ?","Oui. Les salles de conférence avec PIN et animateur sont intégrées, tout comme l’enregistrement des appels en WAV stéréo : automatique, par poste ou à la demande avec *1 pendant l’appel, avec annonce et suppression automatique après le délai choisi."],["De quel matériel ai-je besoin ?","Un petit PC ou une machine virtuelle sous Windows 10/11 ou Windows Server 2016 et plus récent. Des téléchargements prêts à l’emploi existent pour Windows et Linux. Pour macOS, vous compilez vous-même le code source avec Go."],["Quels téléphones fonctionnent ?","Les Yealink se configurent tout seuls. Les autres téléphones SIP s’enregistrent à la main avec les identifiants affichés."],["Quels opérateurs conviennent ?","Tout trunk SIP avec enregistrement. La documentation donne des exemples, y compris pour les lignes avec numéros directs."],["Où sont mes données ?","Uniquement sur votre ordinateur, dans le dossier data. Même la synthèse vocale passe par le système. Seule la vérification des mises à jour interroge GitHub une fois par jour, et elle se désactive."],["Comment mettre à jour ?","Arrêtez le programme, remplacez capypbx.exe par la nouvelle version, relancez. Vos données restent telles quelles. La vue d’ensemble vous prévient quand une nouvelle version sort."],["Puis-je piloter le standard avec une IA ?","Oui, si vous le souhaitez. Le serveur MCP intégré relie des programmes comme Claude, Codex ou VS Code sur le réseau local ; il est désactivé par défaut. À savoir : ce que lit l’agent, par exemple les noms et les numéros, est transmis au fournisseur de l’IA. Les derniers chiffres des numéros externes peuvent être masqués."],["Où en est le projet ?","Toutes les fonctions de cette page sont réalisées et couvertes par des tests automatiques. La version 1.0 est la première édition. Les essais à grande échelle avec de vrais téléphones et opérateurs restent à faire : testez-la d’abord à côté de votre système actuel."]],
+ "fin.t":"Rufus attend déjà votre premier appel.","fin.s":"Téléchargez CapyPBX gratuitement et essayez-le sur un PC du bureau. S’il vous plaît, il reste.",
+ "foot.a":"Standard SIP libre, licence MIT","foot.docs":"Documentation","foot.b":"Les captures montrent la vraie interface avec des données d’exemple. Yealink est une marque de son propriétaire. CapyPBX est un projet indépendant, sans lien avec Yealink.",
+ close:"Fermer",prev:"Précédent",next:"Suivant",lang:"Langue",view:"Écran",nav:"Page"
+}
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich = s => esc(s).replace(/&lt;code&gt;/g, "<code>").replace(/&lt;\/code&gt;/g, "</code>");
+const $ = s => document.querySelector(s);
+const list = k => document.querySelector('[data-list="' + k + '"]');
+const shot = n => "shots/" + L + "-" + n + ".webp";
+let L = "de", tab = 0;
+
+document.querySelectorAll(".rel").forEach(a => a.href = RELEASES);
+document.querySelectorAll(".repo").forEach(a => a.href = REPO);
+document.querySelectorAll(".docs").forEach(a => a.href = DOCS);
+
+function renderTab() {
+  const t = T[L], d = t.tour[tab];
+  document.querySelectorAll("#tabs button").forEach((b, i) => { b.setAttribute("aria-selected", i === tab); b.tabIndex = i === tab ? 0 : -1; });
+  $("#tabsel").value = String(tab);
+  $("#panel").innerHTML = '<h3>' + esc(d[1]) + '</h3><p>' + esc(d[2]) + '</p><ul>' + d[3].map(x => '<li>' + esc(x) + '</li>').join("") + '</ul><button type="button" class="frame" data-src="' + TOUR[tab] + '" data-cap="' + esc(d[0] + " · " + d[1]) + '"><img src="' + shot(TOUR[tab]) + '" width="1280" height="800" alt="' + esc(d[0] + ": " + d[1]) + '"></button>';
+}
+
+function render(lang) {
+  L = LANGS.includes(lang) ? lang : "de";
+  const t = T[L];
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-i]").forEach(e => { const v = t[e.dataset.i]; if (typeof v === "string") e.textContent = v; });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
+  $(".langs").setAttribute("aria-label", t.lang); $(".top nav").setAttribute("aria-label", t.nav); $("#tabsel").setAttribute("aria-label", t.view);
+  $("#gprev").setAttribute("aria-label", t.prev); $("#gnext").setAttribute("aria-label", t.next); $("#lbx").setAttribute("aria-label", t.close);
+  $("#heroimg").src = shot("dashboard"); $("#heroimg").alt = t.tour[0][0] + ": " + t.tour[0][1];
+  const pill = x => '<span>' + svg("check", "#7fe0cf", 16) + esc(x) + '</span>';
+  list("pills").innerHTML = t.pills.map(pill).join("");
+  list("pills2").innerHTML = t.pills2.map(pill).join("");
+  list("bens").innerHTML = t.bens.map(b => '<div class="ben"><b>' + esc(b[0]) + '</b><h3>' + esc(b[1]) + '</h3><p>' + esc(b[2]) + '</p></div>').join("");
+  $("#tabs").innerHTML = t.tour.map((d, i) => '<button type="button" role="tab" id="tab-' + i + '" aria-controls="panel" data-tab="' + i + '"><span class="ti">' + svg(TOUR_ICON[i], "var(--teal2)", 18) + '</span>' + esc(d[0]) + '</button>').join("");
+  $("#tabsel").innerHTML = t.tour.map((d, i) => '<option value="' + i + '">' + esc(d[0]) + '</option>').join("");
+  renderTab();
+  const chk = svg("check", "var(--teal2)", 20);
+  list("stories").innerHTML = t.stories.map((s, i) => '<article class="story"><div class="art"><img loading="lazy" src="rufus/rufus-' + STORY_IMG[i] + '.webp" width="520" height="520" alt=""></div><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p><ul class="checks">' + s[2].map(x => '<li>' + chk + '<span>' + esc(x) + '</span></li>').join("") + '</ul></div></article>').join("");
+  list("cats").innerHTML = t.cats.map((c, i) => '<div class="cat"><h3><span>' + svg(CAT_ICON[i], "var(--teal2)", 19) + '</span>' + esc(c[0]) + '</h3><ul>' + c[1].map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>').join("");
+  list("apil").innerHTML = t.apil.map(x => '<li>' + esc(x) + '</li>').join("");
+  list("aiask").innerHTML = t.aiask.map(x => '<p>' + esc(x) + '</p>').join("");
+  list("ailv").innerHTML = t.ailv.map(x => '<div><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>').join("");
+  list("aick").innerHTML = t.aick.map(x => '<li>' + chk + '<span>' + esc(x) + '</span></li>').join("");
+  $("#aishot").innerHTML = '<button type="button" class="frame" data-src="agents" data-cap="' + esc(t.aicap) + '"><img loading="lazy" src="' + shot("agents") + '" width="1280" height="800" alt="' + esc(t.aicap) + '"></button>';
+  list("codes").innerHTML = t.codes.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + esc(c[1]) + '</td></tr>').join("");
+  list("gal").innerHTML = GAL.map((n, i) => '<figure><button type="button" class="frame" data-src="' + n + '" data-cap="' + esc(t.gal[i][0] + " · " + t.gal[i][1]) + '"><img loading="lazy" src="' + shot(n) + '" width="1280" height="800" alt="' + esc(t.gal[i][0]) + '"></button><figcaption><b>' + esc(t.gal[i][0]) + '</b> · ' + esc(t.gal[i][1]) + '</figcaption></figure>').join("");
+  list("steps").innerHTML = t.steps.map((s, i) => '<div class="step"><i>' + (i + 1) + '</i><h3>' + esc(s[0]) + '</h3><p>' + rich(s[1]) + '</p></div>').join("");
+  list("faq").innerHTML = t.faq.map(f => '<details><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>').join("");
+  $("#copy").textContent = t.copy;
+  try { localStorage.setItem("capypbx-lang", L); } catch (e) {}
+}
+
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) { tab = +b.dataset.tab; renderTab(); } });
+$("#tabs").addEventListener("keydown", e => {
+  const n = T[L].tour.length;
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") tab = (tab + 1) % n; else if (e.key === "ArrowUp" || e.key === "ArrowLeft") tab = (tab - 1 + n) % n; else return;
+  e.preventDefault(); renderTab(); document.getElementById("tab-" + tab).focus();
+});
+$("#tabsel").addEventListener("change", e => { tab = +e.target.value; renderTab(); });
+
+const gal = $("#gal");
+const step = d => { const f = gal.querySelector("figure"); if (f) gal.scrollBy({ left: d * (f.offsetWidth + 18), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+$("#gprev").addEventListener("click", () => step(-1));
+$("#gnext").addEventListener("click", () => step(1));
+gal.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+
+const lb = $("#lb");
+document.addEventListener("click", e => {
+  const b = e.target.closest(".frame");
+  if (!b) return;
+  $("#lbi").src = shot(b.dataset.src); $("#lbi").alt = b.dataset.cap; $("#lbc").textContent = b.dataset.cap;
+  if (lb.showModal) lb.showModal();
+});
+$("#lbx").addEventListener("click", () => lb.close());
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => render(b.dataset.l)));
+$("#copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#snip").textContent); $("#copy").textContent = T[L].copied; setTimeout(() => $("#copy").textContent = T[L].copy, 1600); } catch (e) {}
+});
+
+let start = "de";
+try { start = localStorage.getItem("capypbx-lang") || (navigator.language || "de").slice(0, 2).toLowerCase(); } catch (e) { start = (navigator.language || "de").slice(0, 2).toLowerCase(); }
+render(start);
+}
+</script>
+</body>
+</html>
